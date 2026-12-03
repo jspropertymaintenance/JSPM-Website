@@ -68,6 +68,7 @@ type Details = {
   access: string;
   agencyName: string;
   reportTo: string;
+  referredBy: string;
 };
 
 const emptyDetails: Details = {
@@ -84,6 +85,7 @@ const emptyDetails: Details = {
   access: "",
   agencyName: "",
   reportTo: "",
+  referredBy: "",
 };
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -199,6 +201,7 @@ export default function PropertyMot() {
       `Property address: ${address}`,
       `Preferred dates: ${d.dates.trim() || "-"}`,
       `Access notes: ${d.access.trim() || "-"}`,
+      `Referred by: ${d.referredBy.trim() || "-"}`,
       ...(isAgent
         ? [`Agency name: ${d.agencyName.trim() || "-"}`, `Report and invoice to: ${d.reportTo || "-"}`]
         : []),
@@ -229,6 +232,7 @@ export default function PropertyMot() {
       access_notes: d.access.trim(),
       agency_name: isAgent ? d.agencyName.trim() : "",
       report_and_invoice_to: isAgent ? d.reportTo : "",
+      referred_by: d.referredBy.trim(),
       summary,
     };
 
@@ -542,6 +546,13 @@ export default function PropertyMot() {
                     onChange={set("access")}
                     placeholder="e.g. keys, tenant present, gate codes"
                   />
+                </div>
+                <div className="field">
+                  <label htmlFor="mot-referred">
+                    Who referred you? (name and phone or email){" "}
+                    <span className="req">(optional)</span>
+                  </label>
+                  <input id="mot-referred" value={d.referredBy} onChange={set("referredBy")} />
                 </div>
               </fieldset>
             </div>

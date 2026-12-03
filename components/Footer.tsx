@@ -34,6 +34,7 @@ export default function Footer() {
             <h3>Company</h3>
             <ul>
               <li><Link href="/about/">About</Link></li>
+              <li><Link href="/referrals/">Referrals</Link></li>
               <li><Link href="/work-with-us/">Work with us</Link></li>
               <li><Link href="/contact/">Contact</Link></li>
             </ul>
@@ -57,6 +58,7 @@ export default function Footer() {
           <span className="footer__legal">
             <Link href="/privacy/">Privacy policy</Link>
             <Link href="/cookies/">Cookies</Link>
+            <Link href="/referral-terms/">Referral terms</Link>
           </span>
         </div>
       </div>

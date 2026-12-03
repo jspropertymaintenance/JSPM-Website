@@ -50,6 +50,7 @@ export const quoteForm: FormConfig = {
       required: true,
     },
     { name: "message", label: "Tell us about the job", type: "textarea", required: true },
+    { name: "referred_by", label: "Who referred you? (name and phone or email)" },
   ],
 };
 
@@ -63,19 +64,6 @@ export const contactForm: FormConfig = {
     { name: "phone", label: "Phone", type: "tel", autoComplete: "tel", half: true },
     { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
     { name: "message", label: "Message", type: "textarea", required: true },
-  ],
-};
-
-export const referralForm: FormConfig = {
-  name: "referral",
-  submitLabel: "Send referral",
-  successTitle: "Referral received.",
-  successText: "Thank you. We'll get in touch with them and keep you posted.",
-  fields: [
-    { name: "your_name", label: "Your name", required: true, autoComplete: "name", half: true },
-    { name: "your_email", label: "Your email", type: "email", required: true, autoComplete: "email", half: true },
-    { name: "referral_name", label: "Their name", required: true, half: true },
-    { name: "referral_contact", label: "Their phone or email", required: true, half: true },
-    { name: "message", label: "What do they need help with?", type: "textarea" },
+    { name: "referred_by", label: "Who referred you? (name and phone or email)" },
   ],
 };
