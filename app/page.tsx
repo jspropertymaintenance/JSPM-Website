@@ -171,8 +171,9 @@ export default function Home() {
               <span className="cta-band__big">10%</span>
               <h2>Know someone who needs us?</h2>
               <p>
-                Refer a landlord, agent or neighbour. If they accept a quote, you earn
-                10% commission. There&apos;s no limit on referrals.
+                Refer a landlord, agent or neighbour. Once their first job is complete and
+                paid, you get 10% off the labour on your next booking. Refer two, get two
+                vouchers.
               </p>
             </div>
             <div className="btn-row">
