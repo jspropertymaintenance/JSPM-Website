@@ -1863,6 +1863,10 @@ p {
 
 /* Referral scheme ---------------------------------------------------- */
 
+#how-it-works {
+  scroll-margin-top: 76px;
+}
+
 .referral {
   display: grid;
   gap: 2rem;

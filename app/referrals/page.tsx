@@ -6,7 +6,7 @@ import { ArrowIcon, CheckIcon } from "@/components/Icons";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Refer a Friend | JS Property Maintenance",
+  title: "Referral Programme | JS Property Maintenance",
   description:
     "Know someone who needs work doing? Refer them to JSPM and get 10% off the labour on your next booking.",
   path: "/referrals/",
@@ -37,7 +37,7 @@ const conditions = [
 export default function Referrals() {
   return (
     <>
-      <PageHero eyebrow="Referral scheme" title="Refer a friend">
+      <PageHero eyebrow="Referral programme" title="Know someone who needs us? Earn 10%">
         Know someone who needs work doing? Refer them to JSPM and get 10% off the labour on
         your next booking.
       </PageHero>
