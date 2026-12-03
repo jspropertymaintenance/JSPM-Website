@@ -33,6 +33,7 @@ export const nav = [
     match: ["/planned-maintenance", "/reactive-repairs", "/managed-maintenance"],
   },
   { href: "/#property-mot", label: "Property MOT" },
+  { href: "/referrals/", label: "Referrals" },
   { href: "/work-with-us/", label: "Work with us" },
 ];
 

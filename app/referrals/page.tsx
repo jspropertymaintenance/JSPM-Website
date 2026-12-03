@@ -1,34 +1,54 @@
 import type { Metadata } from "next";
-import NetlifyForm from "@/components/NetlifyForm";
+import Link from "next/link";
+import CtaBand from "@/components/CtaBand";
 import PageHero from "@/components/PageHero";
-import { referralForm } from "@/lib/forms";
+import { ArrowIcon, CheckIcon } from "@/components/Icons";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Referrals | JS Property Maintenance",
+  title: "Referral Programme | JS Property Maintenance",
   description:
-    "Refer a landlord, agent or neighbour to JS Property Maintenance and earn 10% commission when they accept a quote.",
+    "Know someone who needs work doing? Refer them to JSPM and get 10% off the labour on your next booking.",
   path: "/referrals/",
 });
 
-const how = [
-  { title: "Refer someone", text: "Send us their details using the form below. Let them know we'll be in touch." },
-  { title: "We quote", text: "We contact them, understand the job and provide a clear quote." },
-  { title: "You earn 10%", text: "If they accept the quote, you earn 10% commission. There's no limit on referrals." },
+const steps = [
+  {
+    title: "Tell them about JSPM",
+    text: "Anyone can refer: clients, agents, friends or family.",
+  },
+  {
+    title: "They mention you",
+    text: "They mention your name and contact details when they first get in touch.",
+  },
+  {
+    title: "You get a voucher",
+    text: "Once their first job is complete and paid in full, we'll email you a voucher.",
+  },
+];
+
+const conditions = [
+  "Valid for one booking, within 12 months of the date it's issued",
+  "One voucher per new client referred: refer two, get two vouchers",
+  "Only one voucher per booking, and you must mention it when you book",
+  "Referrals must be new clients to JSPM",
 ];
 
 export default function Referrals() {
   return (
     <>
       <PageHero eyebrow="Referral programme" title="Know someone who needs us? Earn 10%">
-        Refer a landlord, letting agent or neighbour. When they accept a quote, you
-        earn 10% commission.
+        Know someone who needs work doing? Refer them to JSPM and get 10% off the labour on
+        your next booking.
       </PageHero>
+
       <section className="section" id="how-it-works">
         <div className="container">
-          <h2>How it works</h2>
-          <ol className="steps" style={{ marginTop: "2rem" }}>
-            {how.map((s, i) => (
+          <div className="section-head">
+            <h2>How it works</h2>
+          </div>
+          <ol className="steps">
+            {steps.map((s, i) => (
               <li className="card" key={s.title}>
                 <span className="card__num">STEP {String(i + 1).padStart(2, "0")}</span>
                 <h3>{s.title}</h3>
@@ -38,18 +58,35 @@ export default function Referrals() {
           </ol>
         </div>
       </section>
-      <section className="section section--line">
-        <div className="container split split--top">
-          <div>
-            <h2>Make a referral</h2>
-            <p className="lead">
-              Tell us who you&apos;re referring and how to reach them. We&apos;ll take it
-              from there and keep you updated.
-            </p>
+
+      <section className="section section--paper">
+        <div className="container">
+          <div className="referral">
+            <div className="referral__reward">
+              <span className="eyebrow">The reward</span>
+              <p className="referral__big">10% off</p>
+              <p className="referral__text">the labour on one booking.</p>
+            </div>
+            <div>
+              <h2 className="referral__heading">Key conditions</h2>
+              <ul className="tick-list">
+                {conditions.map((c) => (
+                  <li key={c}>
+                    <CheckIcon /> {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <NetlifyForm config={referralForm} />
+          <p className="referral__terms">
+            <Link href="/referral-terms/">
+              Terms apply <ArrowIcon />
+            </Link>
+          </p>
         </div>
       </section>
+
+      <CtaBand />
     </>
   );
 }

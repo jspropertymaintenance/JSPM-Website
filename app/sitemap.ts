@@ -14,6 +14,7 @@ const paths = [
   "contact/",
   "request-a-quote/",
   "referrals/",
+  "referral-terms/",
   "privacy/",
   "cookies/",
 ];
