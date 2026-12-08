@@ -1424,6 +1424,9 @@ p {
   font-weight: 400;
   color: var(--muted-on-paper);
 }
+.apply__postcode {
+  max-width: 280px;
+}
 .apply__ref {
   display: grid;
   gap: 0.75rem;

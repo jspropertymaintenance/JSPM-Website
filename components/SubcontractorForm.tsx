@@ -42,6 +42,7 @@ const emptyFiles = Object.fromEntries(Object.keys(fileFields).map((k) => [k, []]
 
 const today = () => new Date().toISOString().slice(0, 10);
 const digits = (s: string) => s.replace(/\D/g, "");
+const UK_POSTCODE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
 const isMoney = (s: string) => /^\d+(\.\d{1,2})?$/.test(s.trim().replace(/^£/, ""));
 
 export default function SubcontractorForm() {
@@ -56,7 +57,17 @@ export default function SubcontractorForm() {
   const [status, setStatus] = useState<Status>({ phase: "editing" });
 
   const val = (name: string) => v[name] ?? "";
-  const set = (name: string, value: string) => setV((prev) => ({ ...prev, [name]: value }));
+  const clearError = (...names: string[]) =>
+    setErrors((prev) => {
+      if (!names.some((n) => n in prev)) return prev;
+      const next = { ...prev };
+      for (const n of names) delete next[n];
+      return next;
+    });
+  const set = (name: string, value: string) => {
+    setV((prev) => ({ ...prev, [name]: value }));
+    clearError(name);
+  };
   const onText = (name: string) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     set(name, e.target.value);
   const toggleMulti = (name: MultiField, option: string) =>
@@ -72,6 +83,12 @@ export default function SubcontractorForm() {
   const cisNotRegistered = val("cis_status") === "Not registered";
   const dbsYes = val("dbs") === "Yes";
   const otherTrade = multi.trades.includes("Other");
+
+  const postcode = val("postcode").trim();
+  const businessAddress = [val("address_line1"), val("address_line2"), val("town"), val("postcode")]
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .join(", ");
 
   // --- Files --------------------------------------------------------------
   async function addFiles(field: FileField, list: FileList | null) {
@@ -130,7 +147,9 @@ export default function SubcontractorForm() {
         need("contact_name");
         if (digits(val("mobile")).length < 10) e.mobile = "Enter a valid mobile number.";
         if (!/^\S+@\S+\.\S+$/.test(val("email").trim())) e.email = "Enter a valid email address.";
-        need("business_address");
+        need("address_line1", "Enter the first line of your address.");
+        need("town", "Enter your town or city.");
+        if (!UK_POSTCODE.test(postcode)) e.postcode = "Enter a valid UK postcode, e.g. TS18 3RS.";
         if (!/^\d{1,3}$/.test(val("years_trading").trim())) e.years_trading = "Enter the number of years, e.g. 5.";
         break;
       case 1:
@@ -249,7 +268,7 @@ export default function SubcontractorForm() {
         `Contact name: ${val("contact_name")}`,
         `Mobile: ${val("mobile")}`,
         `Email: ${val("email")}`,
-        `Business address: ${val("business_address")}`,
+        `Business address: ${businessAddress}`,
         `Years trading: ${val("years_trading")}`,
         `Website or social media: ${val("website") || "-"}`,
         "",
@@ -301,12 +320,13 @@ export default function SubcontractorForm() {
         ...Object.fromEntries(
           [
             "business_name", "business_type", "company_number", "contact_name", "mobile", "email",
-            "business_address", "years_trading", "website", "team_size", "own_van_tools",
+            "address_line1", "address_line2", "town", "postcode", "years_trading", "website", "team_size", "own_van_tools",
             "day_rate", "hourly_rate", "callout_charge", "emergency_rate", "rates_notes",
             "pl_insurer", "pl_cover", "pl_expiry", "employs_staff", "el_expiry",
             "utr", "cis_status", "vat_registered", "vat_number", "share_code", "dbs", "rams",
           ].map((k) => [k, val(k).trim()]),
         ),
+        business_address: businessAddress,
         trades: trades.join(", "),
         areas: multi.areas.join(", "),
         availability: multi.availability.join(", "),
@@ -540,7 +560,13 @@ export default function SubcontractorForm() {
                 {Text({ name: "mobile", label: "Mobile number", required: true, type: "tel", inputMode: "tel", autoComplete: "tel" })}
               </div>
               {Text({ name: "email", label: "Email", required: true, type: "email", inputMode: "email", autoComplete: "email" })}
-              {Text({ name: "business_address", label: "Business address and postcode", required: true, textarea: true, autoComplete: "street-address" })}
+              <p className="apply__label">Business address</p>
+              {Text({ name: "address_line1", label: "Address line 1", required: true, autoComplete: "address-line1" })}
+              {Text({ name: "address_line2", label: "Address line 2", autoComplete: "address-line2" })}
+              {Text({ name: "town", label: "Town or city", required: true, autoComplete: "address-level2" })}
+              <div className="apply__postcode">
+                {Text({ name: "postcode", label: "Postcode", required: true, autoComplete: "postal-code" })}
+              </div>
               <div className="form__row">
                 {Text({ name: "years_trading", label: "Years trading", required: true, inputMode: "numeric" })}
                 {Text({ name: "website", label: "Website or social media", autoComplete: "url" })}
