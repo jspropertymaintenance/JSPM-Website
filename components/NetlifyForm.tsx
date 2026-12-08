@@ -58,6 +58,15 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
     e.preventDefault();
     setStatus("sending");
     const data = new FormData(e.currentTarget);
+    if (config.subject) {
+      const value = (name: string) => String(data.get(name) ?? "").trim();
+      data.set(
+        "subject",
+        config.subject.replace(/\{(\w+)\}/g, (_, name: string) =>
+          name === "postcode" ? value(name).toUpperCase() : value(name),
+        ),
+      );
+    }
     try {
       // Netlify Forms picks up submissions posted to the static form
       // definition file in /public.

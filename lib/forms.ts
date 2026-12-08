@@ -19,6 +19,8 @@ export type FormConfig = {
   submitLabel: string;
   successTitle: string;
   successText: string;
+  // Notification email subject; {field} is replaced with that field's value.
+  subject?: string;
 };
 
 const tradeOptions = [...trades.map((t) => t.title), "Multiple trades", "Not sure"];
@@ -28,6 +30,7 @@ export const quoteForm: FormConfig = {
   submitLabel: "Request my quote",
   successTitle: "Thanks, your request is in.",
   successText: "We'll review the details and be in touch shortly with next steps.",
+  subject: "New quote request – {service} – {postcode}",
   fields: [
     { name: "name", label: "Full name", required: true, autoComplete: "name", half: true },
     { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", half: true },
@@ -59,6 +62,7 @@ export const contactForm: FormConfig = {
   submitLabel: "Send message",
   successTitle: "Message sent.",
   successText: "Thanks for getting in touch. We'll reply as soon as we can.",
+  subject: "New contact message – {name}",
   fields: [
     { name: "name", label: "Full name", required: true, autoComplete: "name", half: true },
     { name: "phone", label: "Phone", type: "tel", autoComplete: "tel", half: true },
