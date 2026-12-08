@@ -1,4 +1,4 @@
-import { APP_ID, FILE_ID, isConfigured, json, store, verify, type FileMeta } from "../lib/applications.mts";
+import { APP_ID, FILE_ID, isConfigured, isKind, json, store, verify, type FileMeta } from "../lib/applications.mts";
 
 // Serves a stored document, but only for a link with a valid signature. The
 // links are sent to the business email with each application.
@@ -7,12 +7,13 @@ export default async (req: Request) => {
   const app = q.get("a") ?? "";
   const file = q.get("f") ?? "";
   const signature = q.get("s") ?? "";
+  const kind = q.get("k") ?? "subcontractor";
 
   if (!isConfigured()) return json(503, { error: "Downloads aren't available right now" });
-  if (!APP_ID.test(app) || !FILE_ID.test(file) || !verify(app, file, signature))
+  if (!isKind(kind) || !APP_ID.test(app) || !FILE_ID.test(file) || !verify(app, file, signature, kind))
     return json(404, { error: "File not found" });
 
-  const blobs = store();
+  const blobs = store(kind);
   const meta = (await blobs.get(`${app}/${file}/meta`, { type: "json" })) as FileMeta | null;
   if (!meta) return json(404, { error: "File not found" });
 
@@ -38,4 +39,5 @@ export default async (req: Request) => {
   });
 };
 
-export const config = { path: "/api/subcontractor/file" };
+// The old path stays so links in earlier emails keep working.
+export const config = { path: ["/api/file", "/api/subcontractor/file"] };

@@ -14,7 +14,7 @@ export default function ThankYou() {
   return (
     <>
       <PageHero eyebrow="Received" title="Thank you">
-        We&apos;ve received your details and will be in touch as soon as we can.
+        We&apos;ve received your details and will reply within 1 working day.
       </PageHero>
       <section className="section">
         <div className="container">

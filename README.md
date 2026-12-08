@@ -33,3 +33,7 @@ Set this environment variable in Netlify (**Site configuration → Environment v
 - `SUBCONTRACTOR_LINK_SECRET`: a random string of at least 32 characters. Changing it invalidates every existing download link.
 
 Stored documents can be viewed or deleted in Netlify under **Blobs**.
+
+### Quote photos
+
+The Request a quote form accepts up to 5 optional photos. They go through the same functions into a separate private store, `quote-photos`, and the quote email gets a signed link to each photo. The same `SUBCONTRACTOR_LINK_SECRET` signs these links.

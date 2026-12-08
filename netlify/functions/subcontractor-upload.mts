@@ -7,12 +7,15 @@ import {
   MAX_PARTS,
   downloadUrl,
   isConfigured,
+  isKind,
+  KINDS,
   json,
   store,
   type FileMeta,
 } from "../lib/applications.mts";
 
-// Receives one chunk of an uploaded document and stores it privately.
+// Receives one chunk of an uploaded file (subcontractor documents or quote
+// photos) and stores it privately.
 // Files arrive in chunks of up to 3MB, uploaded in order; the response to the
 // last chunk includes the private download link for the email.
 export default async (req: Request) => {
@@ -23,6 +26,8 @@ export default async (req: Request) => {
   }
 
   const q = new URL(req.url).searchParams;
+  const kind = q.get("kind") ?? "subcontractor";
+  if (!isKind(kind)) return json(400, { error: "Invalid upload" });
   const app = q.get("app") ?? "";
   const file = q.get("file") ?? "";
   const name = (q.get("name") ?? "").slice(0, 200);
@@ -33,7 +38,12 @@ export default async (req: Request) => {
   const type = ALLOWED_TYPES[ext];
 
   if (!APP_ID.test(app) || !FILE_ID.test(file) || !name) return json(400, { error: "Invalid upload" });
-  if (!type) return json(415, { error: "Only PDF, JPG, PNG and HEIC files are accepted" });
+  if (!type || (KINDS[kind].imagesOnly && !type.startsWith("image/")))
+    return json(415, {
+      error: KINDS[kind].imagesOnly
+        ? "Only JPG, PNG and HEIC photos are accepted"
+        : "Only PDF, JPG, PNG and HEIC files are accepted",
+    });
   if (!Number.isInteger(size) || size < 1 || size > MAX_FILE_BYTES)
     return json(413, { error: "Files must be 10MB or smaller" });
   if (!Number.isInteger(parts) || parts !== Math.ceil(size / CHUNK_BYTES) || parts > MAX_PARTS)
@@ -45,18 +55,18 @@ export default async (req: Request) => {
   if (body.byteLength !== expected) return json(400, { error: "Upload was incomplete, please try again" });
 
   try {
-    const blobs = store();
+    const blobs = store(kind);
     await blobs.set(`${app}/${file}/${part}`, body);
     if (part < parts - 1) return json(200, { ok: true });
 
     const meta: FileMeta = { name, type, size, parts, uploadedAt: new Date().toISOString() };
     await blobs.setJSON(`${app}/${file}/meta`, meta);
     const origin = process.env.URL || new URL(req.url).origin;
-    return json(200, { ok: true, url: downloadUrl(origin, app, file) });
+    return json(200, { ok: true, url: downloadUrl(origin, app, file, kind) });
   } catch (err) {
     console.error(err);
     return json(500, { error: "Upload failed, please try again" });
   }
 };
 
-export const config = { path: "/api/subcontractor/upload" };
+export const config = { path: ["/api/upload", "/api/subcontractor/upload"] };

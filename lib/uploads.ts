@@ -40,7 +40,12 @@ export async function compressImage(file: File): Promise<File> {
 }
 
 // Uploads a file in chunks and returns its private download link.
-export async function uploadFile(appId: string, fileId: string, file: File): Promise<string> {
+export async function uploadFile(
+  appId: string,
+  fileId: string,
+  file: File,
+  kind: "subcontractor" | "quote" = "subcontractor",
+): Promise<string> {
   const parts = Math.ceil(file.size / CHUNK_BYTES);
   let url = "";
   for (let part = 0; part < parts; part++) {
@@ -51,8 +56,9 @@ export async function uploadFile(appId: string, fileId: string, file: File): Pro
       part: String(part),
       parts: String(parts),
       size: String(file.size),
+      kind,
     });
-    const res = await fetch(`/api/subcontractor/upload?${params}`, {
+    const res = await fetch(`/api/upload?${params}`, {
       method: "POST",
       headers: { "Content-Type": "application/octet-stream" },
       body: file.slice(part * CHUNK_BYTES, (part + 1) * CHUNK_BYTES),

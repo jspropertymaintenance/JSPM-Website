@@ -16,7 +16,8 @@ export default function Page() {
   return (
     <>
       <PageHero eyebrow="Contact" title="Get in touch">
-        Questions, quotes or emergencies. Send us a message and we'll reply as soon as we can.
+        Questions, quotes or emergencies. Send us a message and we&apos;ll reply within 1
+        working day.
       </PageHero>
       <section className="section">
         <div className="container split split--top">

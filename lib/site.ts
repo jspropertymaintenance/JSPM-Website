@@ -1,3 +1,17 @@
+// How quickly we reply to website enquiries. Used on the forms and Contact page.
+export const REPLY_TIME = "We'll reply within 1 working day.";
+
+// "How did you hear about us?" options, matching the Enquiry Source column.
+export const enquirySources = [
+  "Facebook ads",
+  "Google ads",
+  "Social media",
+  "Referral",
+  "Leaflet or van",
+  "Letting agent",
+  "Other",
+];
+
 export const site = {
   name: "JS Property Maintenance",
   shortName: "JSPM",
