@@ -68,6 +68,8 @@ export default function SubcontractorForm() {
   const isLtd = val("business_type") === "Limited company";
   const employs = val("employs_staff") === "Yes";
   const vatYes = val("vat_registered") === "Yes";
+  // Not registered for CIS: UTR and VAT details become optional.
+  const cisNotRegistered = val("cis_status") === "Not registered";
   const dbsYes = val("dbs") === "Yes";
   const otherTrade = multi.trades.includes("Other");
 
@@ -156,10 +158,13 @@ export default function SubcontractorForm() {
         }
         break;
       case 4:
-        if (digits(val("utr")).length !== 10) e.utr = "Enter your 10-digit UTR number.";
         need("cis_status", "Choose your CIS status.");
-        need("vat_registered", "Choose Yes or No.");
-        if (vatYes) need("vat_number", "Enter your VAT number.");
+        if ((!cisNotRegistered || val("utr").trim()) && digits(val("utr")).length !== 10)
+          e.utr = "Enter your 10-digit UTR number.";
+        if (!cisNotRegistered) {
+          need("vat_registered", "Choose Yes or No.");
+          if (vatYes) need("vat_number", "Enter your VAT number.");
+        }
         break;
       case 5:
         needFile("id_documents", "Please upload photo ID and proof of right to work.");
@@ -270,9 +275,9 @@ export default function SubcontractorForm() {
         ...(employs ? [`Employers' liability expiry: ${val("el_expiry")}`] : []),
         "",
         "5. TAX AND CIS",
-        `UTR: ${val("utr")}`,
+        `UTR: ${val("utr") || "-"}`,
         `CIS status: ${val("cis_status")}`,
-        `VAT registered: ${val("vat_registered")}${vatYes ? ` (${val("vat_number")})` : ""}`,
+        `VAT registered: ${val("vat_registered") || "Not answered"}${vatYes ? ` (${val("vat_number") || "no number given"})` : ""}`,
         "",
         "6. RIGHT TO WORK",
         `Share code: ${val("share_code") || "-"}`,
@@ -590,10 +595,10 @@ export default function SubcontractorForm() {
 
           {step === 4 && (
             <>
-              {Text({ name: "utr", label: "UTR number", required: true, inputMode: "numeric", hint: "Your 10-digit Unique Taxpayer Reference" })}
               {Radios({ name: "cis_status", label: "CIS status", options: cisOptions })}
-              {Radios({ name: "vat_registered", label: "VAT registered?", options: yesNo })}
-              {vatYes && Text({ name: "vat_number", label: "VAT number", required: true })}
+              {Text({ name: "utr", label: "UTR number", required: !cisNotRegistered, inputMode: "numeric", hint: "Your 10-digit Unique Taxpayer Reference" })}
+              {Radios({ name: "vat_registered", label: "VAT registered?", options: yesNo, required: !cisNotRegistered })}
+              {vatYes && Text({ name: "vat_number", label: "VAT number", required: !cisNotRegistered })}
             </>
           )}
 
