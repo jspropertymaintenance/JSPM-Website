@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import {
   ACCEPT,
   APPLICATION_FORM_NAME,
@@ -84,41 +84,7 @@ export default function SubcontractorForm() {
   const dbsYes = val("dbs") === "Yes";
   const otherTrade = multi.trades.includes("Other");
 
-  // Business address: check the postcode with postcodes.io (free, no key) and
-  // fill in the town when it's still empty. Street addresses aren't available.
-  const [postcodeCheck, setPostcodeCheck] = useState<"idle" | "checking" | "valid" | "invalid">("idle");
   const postcode = val("postcode").trim();
-  useEffect(() => {
-    if (!UK_POSTCODE.test(postcode)) {
-      setPostcodeCheck("idle");
-      return;
-    }
-    const controller = new AbortController();
-    const timer = setTimeout(async () => {
-      setPostcodeCheck("checking");
-      try {
-        const res = await fetch(`https://api.postcodes.io/postcodes/${encodeURIComponent(postcode)}`, {
-          signal: controller.signal,
-        });
-        if (res.status === 404) return setPostcodeCheck("invalid");
-        if (!res.ok) return setPostcodeCheck("idle");
-        const { result } = (await res.json()) as { result: { postcode: string; admin_district?: string } };
-        setPostcodeCheck("valid");
-        clearError("postcode", "town");
-        setV((prev) => ({
-          ...prev,
-          postcode: result.postcode,
-          town: prev.town?.trim() ? prev.town : (result.admin_district ?? ""),
-        }));
-      } catch {
-        if (!controller.signal.aborted) setPostcodeCheck("idle");
-      }
-    }, 400);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [postcode]);
   const businessAddress = [val("address_line1"), val("address_line2"), val("town"), val("postcode")]
     .map((x) => x.trim())
     .filter(Boolean)
@@ -181,10 +147,9 @@ export default function SubcontractorForm() {
         need("contact_name");
         if (digits(val("mobile")).length < 10) e.mobile = "Enter a valid mobile number.";
         if (!/^\S+@\S+\.\S+$/.test(val("email").trim())) e.email = "Enter a valid email address.";
-        if (!UK_POSTCODE.test(postcode)) e.postcode = "Enter a valid UK postcode, e.g. TS18 3RS.";
-        else if (postcodeCheck === "invalid") e.postcode = "We couldn't find that postcode. Please check it.";
         need("address_line1", "Enter the first line of your address.");
         need("town", "Enter your town or city.");
+        if (!UK_POSTCODE.test(postcode)) e.postcode = "Enter a valid UK postcode, e.g. TS18 3RS.";
         if (!/^\d{1,3}$/.test(val("years_trading").trim())) e.years_trading = "Enter the number of years, e.g. 5.";
         break;
       case 1:
@@ -596,12 +561,12 @@ export default function SubcontractorForm() {
               </div>
               {Text({ name: "email", label: "Email", required: true, type: "email", inputMode: "email", autoComplete: "email" })}
               <p className="apply__label">Business address</p>
-              <div className="apply__postcode">
-                {Text({ name: "postcode", label: "Postcode", required: true, autoComplete: "postal-code", hint: postcodeCheck === "checking" ? "Checking postcode…" : postcodeCheck === "valid" ? "Postcode found" : undefined })}
-              </div>
               {Text({ name: "address_line1", label: "Address line 1", required: true, autoComplete: "address-line1" })}
               {Text({ name: "address_line2", label: "Address line 2", autoComplete: "address-line2" })}
               {Text({ name: "town", label: "Town or city", required: true, autoComplete: "address-level2" })}
+              <div className="apply__postcode">
+                {Text({ name: "postcode", label: "Postcode", required: true, autoComplete: "postal-code" })}
+              </div>
               <div className="form__row">
                 {Text({ name: "years_trading", label: "Years trading", required: true, inputMode: "numeric" })}
                 {Text({ name: "website", label: "Website or social media", autoComplete: "url" })}
