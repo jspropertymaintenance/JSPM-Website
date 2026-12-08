@@ -158,9 +158,9 @@ export default function SubcontractorForm() {
         }
         break;
       case 4:
-        need("cis_status", "Choose your CIS status.");
         if ((!cisNotRegistered || val("utr").trim()) && digits(val("utr")).length !== 10)
           e.utr = "Enter your 10-digit UTR number.";
+        need("cis_status", "Choose your CIS status.");
         if (!cisNotRegistered) {
           need("vat_registered", "Choose Yes or No.");
           if (vatYes) need("vat_number", "Enter your VAT number.");
@@ -595,8 +595,8 @@ export default function SubcontractorForm() {
 
           {step === 4 && (
             <>
+              {Text({ name: "utr", label: "UTR number", required: !cisNotRegistered, inputMode: "numeric", hint: "Your 10-digit Unique Taxpayer Reference. Optional if you're not registered for CIS." })}
               {Radios({ name: "cis_status", label: "CIS status", options: cisOptions })}
-              {Text({ name: "utr", label: "UTR number", required: !cisNotRegistered, inputMode: "numeric", hint: "Your 10-digit Unique Taxpayer Reference" })}
               {Radios({ name: "vat_registered", label: "VAT registered?", options: yesNo, required: !cisNotRegistered })}
               {vatYes && Text({ name: "vat_number", label: "VAT number", required: !cisNotRegistered })}
             </>
