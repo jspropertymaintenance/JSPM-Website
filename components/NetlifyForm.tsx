@@ -2,10 +2,109 @@
 
 import { useState, type FormEvent } from "react";
 import type { Field, FormConfig } from "@/lib/forms";
-import { site } from "@/lib/site";
+import { REPLY_TIME, site } from "@/lib/site";
+import { compressImage, formatSize, isImage, uploadFile } from "@/lib/uploads";
 import { CheckIcon } from "./Icons";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "uploading" | "sending" | "sent" | "error";
+type Photo = { id: string; file: File };
+
+const MAX_PHOTO_MB = 10;
+
+// Optional photo upload. Photos are compressed in the browser, then stored
+// privately on submit; the email gets a private link to each one.
+function PhotosInput({
+  field,
+  formName,
+  photos,
+  setPhotos,
+}: {
+  field: Field;
+  formName: string;
+  photos: Photo[];
+  setPhotos: (update: (prev: Photo[]) => Photo[]) => void;
+}) {
+  const max = field.max ?? 5;
+  const [problem, setProblem] = useState("");
+  const [preparing, setPreparing] = useState(false);
+
+  async function add(list: FileList | null) {
+    if (!list?.length) return;
+    setPreparing(true);
+    const problems: string[] = [];
+    const accepted: Photo[] = [];
+    for (const original of Array.from(list)) {
+      if (!isImage(original)) {
+        problems.push(`${original.name}: please choose a JPG, PNG or HEIC photo.`);
+        continue;
+      }
+      const file = await compressImage(original);
+      if (file.size > MAX_PHOTO_MB * 1024 * 1024) {
+        problems.push(`${original.name} is ${formatSize(file.size)}. Photos must be ${MAX_PHOTO_MB}MB or smaller.`);
+        continue;
+      }
+      accepted.push({ id: crypto.randomUUID(), file });
+    }
+    setPreparing(false);
+    setPhotos((prev) => {
+      const combined = [...prev, ...accepted];
+      if (combined.length > max) problems.push(`You can add up to ${max} photos.`);
+      return combined.slice(0, max);
+    });
+    setProblem(problems.join(" "));
+  }
+
+  const picker = (label: string, camera: boolean) => (
+    <label className={`btn btn--ghost upload__btn${camera ? " upload__camera" : ""}`}>
+      {label}
+      <input
+        className="sr-only"
+        type="file"
+        accept={camera ? "image/*" : ".jpg,.jpeg,.png,.heic,.heif,image/*"}
+        multiple={!camera}
+        capture={camera ? "environment" : undefined}
+        onChange={(e) => {
+          add(e.target.files);
+          e.target.value = "";
+        }}
+      />
+    </label>
+  );
+
+  return (
+    <div className="field" id={`${formName}-${field.name}`}>
+      <span className="apply__label">
+        {field.label} <span className="req">(optional)</span>
+      </span>
+      <div className="upload">
+        {picker("Add photos", false)}
+        {picker("Take a photo", true)}
+        <span className="apply__hint">
+          JPG, PNG or HEIC, up to {max} photos
+        </span>
+      </div>
+      {preparing && <p className="apply__hint">Preparing photos…</p>}
+      {photos.length > 0 && (
+        <ul className="upload__list">
+          {photos.map((p) => (
+            <li key={p.id}>
+              <span className="upload__name">{p.file.name}</span>
+              <span className="upload__size">{formatSize(p.file.size)}</span>
+              <button
+                type="button"
+                onClick={() => setPhotos((prev) => prev.filter((x) => x.id !== p.id))}
+                aria-label={`Remove ${p.file.name}`}
+              >
+                Remove
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {problem && <p className="apply__error">{problem}</p>}
+    </div>
+  );
+}
 
 function Input({ field, formName }: { field: Field; formName: string }) {
   const id = `${formName}-${field.name}`;
@@ -53,10 +152,13 @@ function layout(fields: Field[]) {
 
 export default function NetlifyForm({ config }: { config: FormConfig }) {
   const [status, setStatus] = useState<Status>("idle");
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [progress, setProgress] = useState("");
+  const [errorText, setErrorText] = useState("");
+  const photoField = config.fields.find((f) => f.type === "photos");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("sending");
     const data = new FormData(e.currentTarget);
     if (config.subject) {
       const value = (name: string) => String(data.get(name) ?? "").trim();
@@ -68,6 +170,19 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
       );
     }
     try {
+      if (photoField) {
+        const links: string[] = [];
+        const appId = crypto.randomUUID();
+        for (let i = 0; i < photos.length; i++) {
+          setStatus("uploading");
+          setProgress(`Uploading photos (${i + 1} of ${photos.length})…`);
+          const { file } = photos[i];
+          const url = await uploadFile(appId, `photo-${i + 1}`, file, "quote");
+          links.push(`- ${file.name} (${formatSize(file.size)}): ${url}`);
+        }
+        data.set(photoField.name, links.length ? links.join("\n") : "None");
+      }
+      setStatus("sending");
       // Netlify Forms picks up submissions posted to the static form
       // definition file in /public.
       const res = await fetch("/__forms.html", {
@@ -77,7 +192,8 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
       });
       if (!res.ok) throw new Error(`Status ${res.status}`);
       setStatus("sent");
-    } catch {
+    } catch (err) {
+      setErrorText(err instanceof Error && !err.message.startsWith("Status") ? err.message : "");
       setStatus("error");
     }
   }
@@ -110,7 +226,15 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
       </p>
 
       {layout(config.fields).map((row) =>
-        row.length === 2 ? (
+        row[0].type === "photos" ? (
+          <PhotosInput
+            key={row[0].name}
+            field={row[0]}
+            formName={config.name}
+            photos={photos}
+            setPhotos={setPhotos}
+          />
+        ) : row.length === 2 ? (
           <div className="form__row" key={row[0].name}>
             <Input field={row[0]} formName={config.name} />
             <Input field={row[1]} formName={config.name} />
@@ -122,8 +246,8 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
 
       {status === "error" && (
         <p className="form__status" role="alert">
-          Sorry, something went wrong sending your form. Please try again or call us
-          on <a href={site.phoneHref}>{site.phone}</a>.
+          {errorText ? `${errorText}. ` : ""}Sorry, something went wrong sending your form.
+          Please try again or call us on <a href={site.phoneHref}>{site.phone}</a>.
         </p>
       )}
 
@@ -132,8 +256,14 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
         member of our team to discuss your enquiry.
       </p>
 
-      <button type="submit" className="btn" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : config.submitLabel}
+      <p className="form__note form__reply">{REPLY_TIME}</p>
+
+      <button
+        type="submit"
+        className="btn"
+        disabled={status === "sending" || status === "uploading"}
+      >
+        {status === "uploading" ? progress : status === "sending" ? "Sending…" : config.submitLabel}
       </button>
     </form>
   );

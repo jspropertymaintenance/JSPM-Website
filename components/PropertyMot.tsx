@@ -15,7 +15,7 @@ import {
   type PropertyId,
   type VisitId,
 } from "@/lib/mot";
-import { site } from "@/lib/site";
+import { REPLY_TIME, enquirySources, site } from "@/lib/site";
 import { CameraIcon, CheckIcon, DropletIcon, HomeIcon, ShieldIcon, WrenchIcon, ZapIcon } from "./Icons";
 
 const included = [
@@ -68,6 +68,7 @@ type Details = {
   access: string;
   agencyName: string;
   reportTo: string;
+  enquirySource: string;
   referredBy: string;
 };
 
@@ -85,6 +86,7 @@ const emptyDetails: Details = {
   access: "",
   agencyName: "",
   reportTo: "",
+  enquirySource: "",
   referredBy: "",
 };
 
@@ -170,6 +172,7 @@ export default function PropertyMot() {
   if (!d.street.trim()) missing.push("street");
   if (!d.town.trim()) missing.push("town");
   if (!d.postcode.trim()) missing.push("postcode");
+  if (!d.enquirySource) missing.push("how you heard about us");
   const ready = missing.length === 0;
 
   // --- Submission --------------------------------------------------------
@@ -201,6 +204,7 @@ export default function PropertyMot() {
       `Property address: ${address}`,
       `Preferred dates: ${d.dates.trim() || "-"}`,
       `Access notes: ${d.access.trim() || "-"}`,
+      `How they heard about us: ${d.enquirySource}`,
       `Referred by: ${d.referredBy.trim() || "-"}`,
       ...(isAgent
         ? [`Agency name: ${d.agencyName.trim() || "-"}`, `Report and invoice to: ${d.reportTo || "-"}`]
@@ -232,6 +236,7 @@ export default function PropertyMot() {
       access_notes: d.access.trim(),
       agency_name: isAgent ? d.agencyName.trim() : "",
       report_and_invoice_to: isAgent ? d.reportTo : "",
+      enquiry_source: d.enquirySource,
       referred_by: d.referredBy.trim(),
       summary,
     };
@@ -324,7 +329,7 @@ export default function PropertyMot() {
               <CheckIcon />
               <h3>Thanks, your request has been sent.</h3>
               <p className="form__note">
-                We&apos;ll be in touch shortly with your full quote and to book your
+                We&apos;ll reply within 1 working day with your full quote and to book your
                 Property MOT.
               </p>
             </div>
@@ -548,6 +553,17 @@ export default function PropertyMot() {
                   />
                 </div>
                 <div className="field">
+                  <label htmlFor="mot-source">How did you hear about us?</label>
+                  <select id="mot-source" value={d.enquirySource} onChange={set("enquirySource")} required>
+                    <option value="" disabled>
+                      Please choose
+                    </option>
+                    {enquirySources.map((o) => (
+                      <option key={o}>{o}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="field">
                   <label htmlFor="mot-referred">
                     Who referred you? (name and phone or email){" "}
                     <span className="req">(optional)</span>
@@ -591,6 +607,7 @@ export default function PropertyMot() {
                 {status === "sending" ? "Sending…" : "Request my Property MOT"}
               </button>
               {!ready && <p className="mot__missing">Still needed: {missing.join(", ")}.</p>}
+              <p className="mot__missing">{REPLY_TIME}</p>
 
               <p className="mot__small">
                 Guide price. Your full quote is confirmed before booking. Properties outside

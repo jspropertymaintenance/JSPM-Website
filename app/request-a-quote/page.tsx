@@ -16,7 +16,8 @@ export default function Page() {
   return (
     <>
       <PageHero eyebrow="Free quote" title="Request a quote">
-        Share a few details about the job and we'll follow up with next steps. If it's urgent, give us a call.
+        Share a few details about the job and we&apos;ll reply within 1 working day with next
+        steps. If it&apos;s urgent, give us a call.
       </PageHero>
       <section className="section">
         <div className="container split split--top">
