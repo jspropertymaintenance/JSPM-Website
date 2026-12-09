@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import CookieSettingsLink from "@/components/CookieSettingsLink";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   path: "/privacy/",
 });
 
-const LAST_UPDATED = "25.11.2026";
+const LAST_UPDATED = "09.12.2026";
 const ADDRESS = "Brooklime Avenue, Stockton-on-Tees, TS18 3RS";
 
 const contents = [
@@ -47,6 +48,10 @@ const uses = [
   ["Paying tradespeople and making CIS deductions", "Performing our contract, and complying with tax law"],
   ["Keeping financial and tax records", "Complying with the law"],
   ["Sending you updates or offers by email", "Your consent, which you can withdraw at any time"],
+  [
+    "Measuring how our Facebook and Instagram ads perform (Meta Pixel)",
+    "Your consent, given through our cookie banner, which you can withdraw at any time",
+  ],
   [
     "Using photos of our work in our marketing",
     "Your permission, with addresses, people and personal belongings removed",
@@ -211,8 +216,9 @@ export default function Privacy() {
 
               <h3>If you visit our website:</h3>
               <p>
-                We do not currently use cookies on this website. See our{" "}
-                <Link href="/cookies/">Cookies page</Link>.
+                An essential cookie that remembers your cookie choice. If you accept cookies, the
+                Meta Pixel also records how you use the site, to measure our ads, and we note which
+                ad campaign brought you here. See our <Link href="/cookies/">Cookies page</Link>.
               </p>
             </Section>
 
@@ -240,6 +246,11 @@ export default function Privacy() {
                     <li>Powered Now (job management, quotes, reports and invoices)</li>
                     <li>Google Workspace (email and secure file storage)</li>
                     <li>WhatsApp (messages with clients, tenants and trades)</li>
+                    <li>
+                      Meta Platforms Ireland Ltd (Facebook and Instagram advertising and the Meta
+                      Pixel), used only if you accept cookies, to measure and improve our ads. You
+                      can withdraw your consent at any time via <CookieSettingsLink />.
+                    </li>
                   </ul>
                 </li>
                 <li>
@@ -255,7 +266,7 @@ export default function Privacy() {
 
             <Section n={5}>
               <p>
-                Some of the services we use (for example Netlify and Google) may store information
+                Some of the services we use (for example Netlify, Google and Meta) may store information
                 outside the UK, including in the United States. Where this happens, they protect it
                 with safeguards approved under UK data protection law, such as the UK International
                 Data Transfer Addendum or the UK–US Data Bridge.
