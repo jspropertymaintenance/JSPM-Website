@@ -20,7 +20,9 @@ import {
   type FileField,
 } from "@/lib/subcontractor";
 import { compressImage, formatSize, isAllowed, isImage, uploadFile } from "@/lib/uploads";
+import { trackEvent } from "@/lib/pixel";
 import { site } from "@/lib/site";
+import { utmValues } from "@/lib/utm";
 import { CheckIcon } from "./Icons";
 
 type Picked = { id: string; file: File };
@@ -332,6 +334,7 @@ export default function SubcontractorForm() {
         availability: multi.availability.join(", "),
         references: refs.join(" | "),
         declarations: "All four declarations confirmed",
+        ...utmValues(),
         documents,
         summary,
       };
@@ -343,6 +346,7 @@ export default function SubcontractorForm() {
       });
       if (!res.ok) throw new Error(`Status ${res.status}`);
       setStatus({ phase: "sent" });
+      trackEvent("SubmitApplication", { content_name: "Subcontractor application" });
       requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } catch (err) {
       setStatus({

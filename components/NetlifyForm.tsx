@@ -3,7 +3,9 @@
 import { useState, type FormEvent } from "react";
 import type { Field, FormConfig } from "@/lib/forms";
 import { REPLY_TIME, site } from "@/lib/site";
+import { trackEvent } from "@/lib/pixel";
 import { compressImage, formatSize, isImage, uploadFile } from "@/lib/uploads";
+import { utmValues } from "@/lib/utm";
 import { CheckIcon } from "./Icons";
 
 type Status = "idle" | "uploading" | "sending" | "sent" | "error";
@@ -160,6 +162,7 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
+    for (const [key, value] of Object.entries(utmValues())) data.set(key, value);
     if (config.subject) {
       const value = (name: string) => String(data.get(name) ?? "").trim();
       data.set(
@@ -192,6 +195,7 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
       });
       if (!res.ok) throw new Error(`Status ${res.status}`);
       setStatus("sent");
+      if (config.pixelEvent) trackEvent(config.pixelEvent.name, config.pixelEvent.params);
     } catch (err) {
       setErrorText(err instanceof Error && !err.message.startsWith("Status") ? err.message : "");
       setStatus("error");

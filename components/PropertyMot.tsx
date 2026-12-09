@@ -15,7 +15,9 @@ import {
   type PropertyId,
   type VisitId,
 } from "@/lib/mot";
+import { trackEvent } from "@/lib/pixel";
 import { REPLY_TIME, enquirySources, site } from "@/lib/site";
+import { utmValues } from "@/lib/utm";
 import { CameraIcon, CheckIcon, DropletIcon, HomeIcon, ShieldIcon, WrenchIcon, ZapIcon } from "./Icons";
 
 const included = [
@@ -238,6 +240,7 @@ export default function PropertyMot() {
       report_and_invoice_to: isAgent ? d.reportTo : "",
       enquiry_source: d.enquirySource,
       referred_by: d.referredBy.trim(),
+      ...utmValues(),
       summary,
     };
 
@@ -249,6 +252,7 @@ export default function PropertyMot() {
       });
       if (!res.ok) throw new Error(`Status ${res.status}`);
       setStatus("sent");
+      trackEvent("Lead", { content_name: "Property MOT", currency: "GBP", value: guidePrice });
     } catch {
       setStatus("error");
     }

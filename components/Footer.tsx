@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import CookieSettingsLink from "./CookieSettingsLink";
 
 export default function Footer() {
   return (
@@ -58,6 +59,7 @@ export default function Footer() {
           <span className="footer__legal">
             <Link href="/privacy/">Privacy policy</Link>
             <Link href="/cookies/">Cookies</Link>
+            <CookieSettingsLink />
             <Link href="/referral-terms/">Referral terms</Link>
           </span>
         </div>

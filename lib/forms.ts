@@ -22,6 +22,8 @@ export type FormConfig = {
   successText: string;
   // Notification email subject; {field} is replaced with that field's value.
   subject?: string;
+  // Meta Pixel event sent after a successful submission (only with consent).
+  pixelEvent?: { name: string; params: Record<string, string> };
 };
 
 const tradeOptions = [...trades.map((t) => t.title), "Multiple trades", "Not sure"];
@@ -32,6 +34,7 @@ export const quoteForm: FormConfig = {
   successTitle: "Thanks, your request is in.",
   successText: `${REPLY_TIME} We'll review the details and come back to you with next steps.`,
   subject: "New quote request – {service} – {postcode}",
+  pixelEvent: { name: "Lead", params: { content_name: "Request a quote" } },
   fields: [
     { name: "name", label: "Full name", required: true, autoComplete: "name", half: true },
     { name: "phone", label: "Phone", type: "tel", required: true, autoComplete: "tel", half: true },
@@ -72,6 +75,7 @@ export const contactForm: FormConfig = {
   successTitle: "Message sent.",
   successText: `Thanks for getting in touch. ${REPLY_TIME}`,
   subject: "New contact message – {name}",
+  pixelEvent: { name: "Contact", params: { content_name: "Contact form" } },
   fields: [
     { name: "name", label: "Full name", required: true, autoComplete: "name", half: true },
     { name: "phone", label: "Phone", type: "tel", autoComplete: "tel", half: true },

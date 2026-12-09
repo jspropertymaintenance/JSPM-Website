@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Outfit } from "next/font/google";
 import Header from "@/components/Header";
+import CookieConsent from "@/components/CookieConsent";
 import Footer from "@/components/Footer";
 import { googleReviews, site } from "@/lib/site";
 import "./globals.css";
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  verification: { google: "CtE8cb7F9_DyTvWL7XEm2exppfSCLAx-zWyXzvfRJEI" },
+  verification: {
+    google: "CtE8cb7F9_DyTvWL7XEm2exppfSCLAx-zWyXzvfRJEI",
+    other: { "facebook-domain-verification": "957wjweimf18cktlbr69h9kpl20jlc" },
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -73,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <CookieConsent />
         <Header />
         <main id="main">{children}</main>
         <Footer />
