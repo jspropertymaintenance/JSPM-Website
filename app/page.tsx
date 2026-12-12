@@ -29,7 +29,7 @@ export default function Home() {
           </p>
           <div className="btn-row">
             <a href="#property-mot" className="btn btn--solid">
-              Get an instant MOT quote <ArrowIcon />
+              Get an instant quote <ArrowIcon />
             </a>
             <Link href="/request-a-quote/" className="btn btn--ghost">
               Request a quote
