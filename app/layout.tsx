@@ -3,7 +3,7 @@ import { Montserrat, Outfit } from "next/font/google";
 import Header from "@/components/Header";
 import CookieConsent from "@/components/CookieConsent";
 import Footer from "@/components/Footer";
-import { googleReviews, site } from "@/lib/site";
+import { googleReviews, site, socials } from "@/lib/site";
 import "./globals.css";
 
 // Montserrat for headings and titles, Outfit for body text.
@@ -67,7 +67,7 @@ const jsonLd = {
     },
   ],
   hasMap: googleReviews.url,
-  sameAs: [googleReviews.url],
+  sameAs: [...socials.filter((s) => s.name !== "Google").map((s) => s.url), googleReviews.url],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

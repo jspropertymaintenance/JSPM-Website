@@ -103,3 +103,32 @@ export const WrenchIcon = (p: P) => (
     <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z" />
   </svg>
 );
+export const FacebookIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M15 3h-3a4 4 0 0 0-4 4v3H6v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
+export const InstagramIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <path d="M17.5 6.5h.01" />
+  </svg>
+);
+export const YouTubeIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M22.5 6.4a2.8 2.8 0 0 0-1.9-2C18.9 4 12 4 12 4s-6.9 0-8.6.5a2.8 2.8 0 0 0-1.9 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 1.9 1.9c1.7.5 8.6.5 8.6.5s6.9 0 8.6-.5a2.8 2.8 0 0 0 1.9-1.9A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z" />
+    <path d="m10 15 5-3-5-3z" />
+  </svg>
+);
+export const TikTokIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M14 3v12.5a3.5 3.5 0 1 1-3.5-3.5" />
+    <path d="M14 3c.4 2.6 2.4 4.6 5 5" />
+  </svg>
+);
+export const GoogleIcon = (p: P) => (
+  <svg {...base} {...p}>
+    <path d="M20.5 10.5H12v3.5h4.9A5.5 5.5 0 1 1 15.6 7.9l2.6-2.6A9 9 0 1 0 21 12c0-.5 0-1-.1-1.5z" />
+  </svg>
+);

@@ -1323,7 +1323,11 @@ p {
 
 .footer__legal {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+.footer__legal > * {
+  white-space: nowrap;
 }
 
 /* Subcontractor application (Work with us) --------------------------- */
@@ -2066,4 +2070,34 @@ body {
   color: var(--paper);
   opacity: 1;
   text-decoration: underline;
+}
+
+/* Footer social links */
+.footer .socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.footer .socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-line);
+  color: var(--paper);
+  opacity: 0.85;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+}
+.footer .socials a:hover {
+  opacity: 1;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.footer .socials svg {
+  width: 20px;
+  height: 20px;
 }

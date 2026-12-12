@@ -1,6 +1,15 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, socials } from "@/lib/site";
+import { FacebookIcon, GoogleIcon, InstagramIcon, TikTokIcon, YouTubeIcon } from "./Icons";
 import CookieSettingsLink from "./CookieSettingsLink";
+
+const socialIcons = {
+  Facebook: FacebookIcon,
+  Instagram: InstagramIcon,
+  YouTube: YouTubeIcon,
+  TikTok: TikTokIcon,
+  Google: GoogleIcon,
+};
 
 export default function Footer() {
   return (
@@ -19,6 +28,24 @@ export default function Footer() {
               Planned and reactive property maintenance across Teesside and the
               North East. One call, every trade.
             </p>
+            <ul className="socials" aria-label="JSPM on social media">
+              {socials.map((s) => {
+                const Icon = socialIcons[s.name];
+                return (
+                  <li key={s.name}>
+                    <a
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={"label" in s ? s.label : `JSPM on ${s.name}`}
+                      title={"label" in s ? s.label : `JSPM on ${s.name}`}
+                    >
+                      <Icon />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <div>
