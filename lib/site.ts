@@ -51,6 +51,15 @@ export const nav = [
   { href: "/work-with-us/", label: "Work with us" },
 ];
 
+// Social profiles shown in the footer and listed for Google.
+export const socials = [
+  { name: "Facebook", url: "https://www.facebook.com/jspm.uk/" },
+  { name: "Instagram", url: "https://www.instagram.com/jspm.uk/" },
+  { name: "YouTube", url: "https://www.youtube.com/channel/UCu7otOtP86vPzOOiQ3ohoQQ" },
+  { name: "TikTok", url: "https://www.tiktok.com/@jspm.uk" },
+  { name: "Google", url: "https://g.page/r/CU-RPawML8m8EAE/review", label: "Leave JSPM a Google review" },
+] as const;
+
 // Google rating shown on the About page. Update the figures here.
 export const googleReviews = {
   rating: 4.6,
