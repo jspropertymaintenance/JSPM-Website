@@ -301,10 +301,16 @@ export default function PropertyMot() {
             <span className="eyebrow">Our main service</span>
             <h2>Property MOT</h2>
           </div>
-          <p className="lead">
-            A property condition and safety check, with a RAG report identifying urgent
-            issues and advisories to keep your property well maintained.
-          </p>
+          <div>
+            <p className="lead">
+              A property condition and safety check, with a RAG report identifying urgent
+              issues and advisories to keep your property well maintained.
+            </p>
+            <p className="lead mot__focus">
+              Our focus is to minimise tenant complaints and keep your asset protected with
+              routine checks.
+            </p>
+          </div>
         </div>
 
         <h3 className="mot__subhead">What&apos;s included</h3>
