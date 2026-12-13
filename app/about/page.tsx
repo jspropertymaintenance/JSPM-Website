@@ -28,7 +28,10 @@ const trades = [
 const advantageIcons = [CalendarIcon, SlidersIcon, ShieldIcon, UserIcon];
 
 const standards = [
-  { title: "Fully insured", text: "£2m public liability insurance on every job." },
+  {
+    title: "Fully insured",
+    text: "Every job is covered by public liability insurance, so you're protected if anything goes wrong.",
+  },
   { title: "Clear, itemised quotations", text: "You know the cost before any work starts." },
   { title: "Kept informed", text: "Booking confirmation and updates from start to finish." },
   { title: "Photo evidence", text: "Before and after photos on every job." },
@@ -50,9 +53,8 @@ export default function About() {
         <div className="container split split--top">
           <div>
             <p className="lead" style={{ color: "var(--paper)" }}>
-              JS Property Maintenance delivers planned and reactive maintenance across
-              Teesside and the North East for landlords, letting agents, serviced
-              accommodation operators and homeowners.
+              JS Property Maintenance deliver planned and reactive maintenance supporting
+              landlords and letting agents across Teesside &amp; the North East.
             </p>
             <p className="muted">
               Every trade is coordinated through a single point of contact, so
