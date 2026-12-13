@@ -55,10 +55,10 @@ export default function About() {
               accommodation operators and homeowners.
             </p>
             <p className="muted">
-              Every trade is handled through a single point of contact, so you never
-              have to juggle multiple contractors. We&apos;re built for property
-              professionals who value reliability and organisation, and who want a
-              maintenance partner for the long run.
+              Every trade is coordinated through a single point of contact, so
+              there&apos;s no need to manage multiple contractors. We&apos;re built for
+              property professionals who need reliability, organisation and a
+              maintenance partner they can trust long&#8209;term.
             </p>
             <div className="btn-row" style={{ marginTop: "2rem" }}>
               <Link href="/services/" className="btn btn--solid">

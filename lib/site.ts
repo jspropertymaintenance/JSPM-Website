@@ -17,7 +17,7 @@ export const site = {
   shortName: "JSPM",
   url: "https://jspropertymaintenance.com",
   description:
-    "One local team covering every trade: planned, reactive and managed maintenance for landlords, letting agents, serviced accommodation and homeowners across Teesside and the North East.",
+    "Delivering planned and reactive maintenance supporting landlords and letting agents across Teesside & the North East.",
   phone: "01642 989867",
   phoneHref: "tel:+441642989867",
   email: "contact@jspm.uk",

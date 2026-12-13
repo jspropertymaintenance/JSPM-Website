@@ -23,9 +23,8 @@ export default function Home() {
           <span className="eyebrow">Teesside &amp; the North East</span>
           <h1>JS Property Maintenance</h1>
           <p className="lead">
-            One local team covering every trade. Planned, reactive and managed
-            maintenance for landlords, letting agents, serviced accommodation
-            and homeowners.
+            Delivering planned and reactive maintenance supporting landlords and
+            letting agents across Teesside &amp; the North East.
           </p>
           <div className="btn-row">
             <a href="#property-mot" className="btn btn--solid">
