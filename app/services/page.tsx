@@ -52,8 +52,7 @@ export default function Services() {
               <h2>One team for every trade</h2>
             </div>
             <p className="lead">
-              Vetted, experienced trades coordinated through a single point of
-              contact.
+              Multi-trade services coordinated through a single point of contact.
             </p>
           </div>
           <div className="grid grid--3">
