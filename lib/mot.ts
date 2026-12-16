@@ -23,7 +23,7 @@ export const MOT_PRICES = {
     gasBoiler: 110, // Gas safety certificate + boiler service
     eicr: 125, // EICR (electrical safety report)
     roof: 130, // Roof and gutter inspection
-    alarms: 80, // Smoke and CO alarm upgrade, per alarm
+    alarms: 80, // Smoke and CO alarm upgrade
     epc: 60, // EPC (Energy Performance Certificate)
     legionella: 90, // Legionella risk assessment
     fireRisk: 180, // Fire risk assessment
@@ -88,7 +88,7 @@ export const partnerServices = [
     id: "alarms",
     label: "Smoke and CO alarm upgrade",
     price: p.partners.alarms,
-    priceText: `from £${p.partners.alarms} per alarm`,
+    priceText: `from £${p.partners.alarms}`,
   },
   { id: "epc", label: "EPC (Energy Performance Certificate)", price: p.partners.epc, priceText: `from £${p.partners.epc}` },
   {
