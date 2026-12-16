@@ -23,7 +23,10 @@ export const MOT_PRICES = {
     gasBoiler: 110, // Gas safety certificate + boiler service
     eicr: 125, // EICR (electrical safety report)
     roof: 130, // Roof and gutter inspection
-    alarms: 100, // Smoke and CO alarm check or upgrade, per alarm
+    alarms: 80, // Smoke and CO alarm upgrade
+    epc: 60, // EPC (Energy Performance Certificate)
+    legionella: 90, // Legionella risk assessment
+    fireRisk: 180, // Fire risk assessment
   },
 };
 
@@ -83,9 +86,22 @@ export const partnerServices = [
   { id: "roof", label: "Roof and gutter inspection", price: p.partners.roof, priceText: `from £${p.partners.roof}` },
   {
     id: "alarms",
-    label: "Smoke and CO alarm check or upgrade",
+    label: "Smoke and CO alarm upgrade",
     price: p.partners.alarms,
-    priceText: `from £${p.partners.alarms} per alarm`,
+    priceText: `from £${p.partners.alarms}`,
+  },
+  { id: "epc", label: "EPC (Energy Performance Certificate)", price: p.partners.epc, priceText: `from £${p.partners.epc}` },
+  {
+    id: "legionella",
+    label: "Legionella risk assessment",
+    price: p.partners.legionella,
+    priceText: `from £${p.partners.legionella}`,
+  },
+  {
+    id: "fireRisk",
+    label: "Fire risk assessment",
+    price: p.partners.fireRisk,
+    priceText: `from £${p.partners.fireRisk}`,
   },
 ] as const;
 
