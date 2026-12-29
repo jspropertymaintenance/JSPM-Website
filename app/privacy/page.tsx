@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   path: "/privacy/",
 });
 
-const LAST_UPDATED = "09.12.2026";
+const LAST_UPDATED = "29.12.2026";
 const ADDRESS = "Brooklime Avenue, Stockton-on-Tees, TS18 3RS";
 
 const contents = [
@@ -45,7 +45,14 @@ const uses = [
     "Checking and onboarding tradespeople (insurance, qualifications, right to work)",
     "Our legitimate interest in making sure the trades we use are qualified, insured and legally able to work",
   ],
-  ["Paying tradespeople and making CIS deductions", "Performing our contract, and complying with tax law"],
+  [
+    "Paying tradespeople, using the bank details they give us, and making CIS deductions",
+    "Performing our contract, and complying with tax law",
+  ],
+  [
+    "Keeping signed subcontractor agreements, with the date and time they were signed",
+    "Performing our contract, and our legitimate interest in keeping a record of what was agreed",
+  ],
   ["Keeping financial and tax records", "Complying with the law"],
   ["Sending you updates or offers by email", "Your consent, which you can withdraw at any time"],
   [
@@ -66,7 +73,10 @@ const retention = [
     "6 years after the visit (in case of claims or disputes)",
   ],
   ["Tenants' contact details", "Deleted once the job is complete"],
-  ["Tradespeople we work with, including CIS records", "6 years after we last work together"],
+  [
+    "Tradespeople we work with, including CIS records, bank details and signed agreements",
+    "6 years after we last work together",
+  ],
   ["Copies of right to work documents", "2 years after we last work together"],
   ["Trade applications that don't go ahead", "6 months"],
   ["Email marketing list", "Until you unsubscribe"],
@@ -206,12 +216,15 @@ export default function Privacy() {
               <ul>
                 <li>Your name, business name, contact details, trade, areas covered and rates</li>
                 <li>Your UTR number and CIS status</li>
+                <li>Your National Insurance number or company number</li>
+                <li>Your bank details, so we can pay you</li>
                 <li>
                   Copies of your insurance, qualifications and registrations (for example Gas Safe
-                  or NICEIC)
+                  or NICEIC), and your insurance details and expiry dates
                 </li>
                 <li>Proof of your right to work in the UK, such as a passport or driving licence</li>
                 <li>Photos of your previous work, and your website or social media links</li>
+                <li>Your signed agreement with us, and the date and time it was signed</li>
               </ul>
 
               <h3>If you visit our website:</h3>
@@ -243,7 +256,12 @@ export default function Privacy() {
                   <strong>The services we use to run the business:</strong>
                   <ul>
                     <li>Netlify (website hosting and website forms)</li>
+                    <li>
+                      Our own JSPM business app, hosted by Netlify, with its database and files
+                      stored by Supabase in London
+                    </li>
                     <li>Powered Now (job management, quotes, reports and invoices)</li>
+                    <li>Brevo (sending emails)</li>
                     <li>Google Workspace (email and secure file storage)</li>
                     <li>WhatsApp (messages with clients, tenants and trades)</li>
                     <li>
@@ -267,9 +285,20 @@ export default function Privacy() {
             <Section n={5}>
               <p>
                 Some of the services we use (for example Netlify, Google and Meta) may store information
-                outside the UK, including in the United States. Where this happens, they protect it
-                with safeguards approved under UK data protection law, such as the UK International
-                Data Transfer Addendum or the UK–US Data Bridge.
+                outside the UK, including in the United States.
+              </p>
+              <p>
+                Our business app&apos;s database and files are stored by Supabase in London. Supabase
+                may handle some supporting information, such as system logs and support records, in
+                other countries, including the United States. Brevo, which sends our emails, hosts
+                its data in the European Union (France and Belgium) and uses some service providers
+                in other countries, including the United States.
+              </p>
+              <p>
+                Where information is transferred outside the UK, these providers protect it with
+                safeguards recognised under UK data protection law, such as standard contractual
+                clauses with the UK International Data Transfer Addendum, or the UK–US Data
+                Bridge.
               </p>
             </Section>
 
