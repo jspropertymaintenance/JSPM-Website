@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMeta({
   path: "/privacy/",
 });
 
-const LAST_UPDATED = "29.12.2026";
+const LAST_UPDATED = "30.12.2026";
 const ADDRESS = "Brooklime Avenue, Stockton-on-Tees, TS18 3RS";
 
 const contents = [
@@ -54,6 +54,10 @@ const uses = [
     "Performing our contract, and our legitimate interest in keeping a record of what was agreed",
   ],
   ["Keeping financial and tax records", "Complying with the law"],
+  [
+    "Using AI tools to help us organise our work, such as summarising our diary, jobs and unpaid invoices",
+    "Our legitimate interest in running our business efficiently",
+  ],
   ["Sending you updates or offers by email", "Your consent, which you can withdraw at any time"],
   [
     "Measuring how our Facebook and Instagram ads perform (Meta Pixel)",
@@ -263,6 +267,12 @@ export default function Privacy() {
                     <li>Powered Now (job management, quotes, reports and invoices)</li>
                     <li>Brevo (sending emails)</li>
                     <li>Google Workspace (email and secure file storage)</li>
+                    <li>
+                      Anthropic (Claude, an AI assistant that helps us organise our work). This can
+                      include client names, job details, towns and invoice amounts. The access we
+                      give it to our business app is read-only and set up to leave out bank details,
+                      access codes and contact details.
+                    </li>
                     <li>WhatsApp (messages with clients, tenants and trades)</li>
                     <li>
                       Meta Platforms Ireland Ltd (Facebook and Instagram advertising and the Meta
@@ -284,7 +294,7 @@ export default function Privacy() {
 
             <Section n={5}>
               <p>
-                Some of the services we use (for example Netlify, Google and Meta) may store information
+                Some of the services we use (for example Netlify, Google, Meta and Anthropic) may store information
                 outside the UK, including in the United States.
               </p>
               <p>
