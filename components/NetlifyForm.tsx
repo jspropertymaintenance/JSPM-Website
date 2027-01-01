@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { Fragment, useState, type FormEvent } from "react";
 import type { Field, FormConfig } from "@/lib/forms";
 import { REPLY_TIME, site } from "@/lib/site";
 import { trackEvent } from "@/lib/pixel";
@@ -238,13 +238,18 @@ export default function NetlifyForm({ config }: { config: FormConfig }) {
             photos={photos}
             setPhotos={setPhotos}
           />
-        ) : row.length === 2 ? (
-          <div className="form__row" key={row[0].name}>
-            <Input field={row[0]} formName={config.name} />
-            <Input field={row[1]} formName={config.name} />
-          </div>
         ) : (
-          <Input field={row[0]} formName={config.name} key={row[0].name} />
+          <Fragment key={row[0].name}>
+            {row[0].groupLabel && <p className="mot__group-label">{row[0].groupLabel}</p>}
+            {row.length === 2 ? (
+              <div className="form__row">
+                <Input field={row[0]} formName={config.name} />
+                <Input field={row[1]} formName={config.name} />
+              </div>
+            ) : (
+              <Input field={row[0]} formName={config.name} />
+            )}
+          </Fragment>
         ),
       )}
 
