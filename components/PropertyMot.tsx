@@ -53,6 +53,13 @@ const included = [
   },
 ];
 
+// Step 5: the property's current safety certificates.
+const gasSafetyOptions = ["Yes", "No", "Not sure", "No gas at the property"];
+const eicrOptions = ["Yes", "No", "Not sure"];
+
+// Shows a date input value (YYYY-MM-DD) as DD/MM/YYYY for the email.
+const ukDate = (value: string) => (value ? value.split("-").reverse().join("/") : "Not given");
+
 const clientTypes = ["Landlord", "Letting agent", "Serviced accommodation operator"];
 const reportRecipients = ["Agency", "Landlord directly"];
 
@@ -104,6 +111,10 @@ export default function PropertyMot() {
   const [chosenAddons, setChosenAddons] = useState<AddonId[]>([]);
   const [chosenPartners, setChosenPartners] = useState<PartnerId[]>([]);
   const [regular, setRegular] = useState(false);
+  const [gasSafety, setGasSafety] = useState("");
+  const [gasExpiry, setGasExpiry] = useState("");
+  const [eicr, setEicr] = useState("");
+  const [eicrExpiry, setEicrExpiry] = useState("");
   const [d, setD] = useState<Details>(emptyDetails);
   const [status, setStatus] = useState<Status>("idle");
 
@@ -166,6 +177,8 @@ export default function PropertyMot() {
   if (!visit) missing.push("visit type");
   if (!property) missing.push("property type");
   if (isHmo && !roomsValid) missing.push("number of lettable rooms");
+  if (!gasSafety) missing.push("gas safety certificate");
+  if (!eicr) missing.push("EICR");
   if (!d.clientType) missing.push("I am a");
   if (!d.name.trim()) missing.push("name");
   if (d.mobile.replace(/\D/g, "").length < 10) missing.push("mobile number");
@@ -194,6 +207,10 @@ export default function PropertyMot() {
       ...(isHmo ? [`HMO lettable rooms: ${rooms}`] : []),
       `Add-ons: ${addonText}`,
       `Partner services: ${partnerText}`,
+      `Valid gas safety certificate: ${gasSafety}`,
+      ...(gasSafety === "Yes" ? [`Gas safety certificate expires: ${ukDate(gasExpiry)}`] : []),
+      `Valid EICR: ${eicr}`,
+      ...(eicr === "Yes" ? [`EICR expires: ${ukDate(eicrExpiry)}`] : []),
       `Regular checks: ${regular ? "Yes" : "No"}`,
       `Property MOT guide price: ${guideText}`,
       `Partner services from subtotal: ${partnerLines.length ? `from ${money(partnerSubtotal)}` : "None"}`,
@@ -222,6 +239,10 @@ export default function PropertyMot() {
       hmo_rooms: isHmo ? String(rooms) : "-",
       addons: addonText,
       partner_services: partnerText,
+      gas_safety_certificate: gasSafety,
+      gas_safety_expiry: gasSafety === "Yes" ? ukDate(gasExpiry) : "-",
+      eicr,
+      eicr_expiry: eicr === "Yes" ? ukDate(eicrExpiry) : "-",
       regular_checks: regular ? "Yes" : "No",
       guide_price: guideText,
       partner_from_subtotal: partnerLines.length ? `from ${money(partnerSubtotal)}` : "None",
@@ -454,7 +475,81 @@ export default function PropertyMot() {
 
               <fieldset className="mot__step">
                 <legend>
-                  <span>Step 5</span> Regular checks
+                  <span>Step 5</span> Safety certificates
+                </legend>
+                <div className="mot__question">
+                  <p className="mot__group-label" id="mot-gas-q">
+                    Does the property have a valid gas safety certificate?
+                  </p>
+                  <div className="mot__options mot__options--2" role="radiogroup" aria-labelledby="mot-gas-q">
+                    {gasSafetyOptions.map((o) => (
+                      <label className="mot__option" key={o}>
+                        <input
+                          type="radio"
+                          name="mot_gas_safety"
+                          checked={gasSafety === o}
+                          onChange={() => {
+                            setGasSafety(o);
+                            if (o !== "Yes") setGasExpiry("");
+                          }}
+                        />
+                        <span className="mot__option-label">{o}</span>
+                      </label>
+                    ))}
+                  </div>
+                  {gasSafety === "Yes" && (
+                    <div className="field mot__rooms">
+                      <label htmlFor="mot-gas-expiry">
+                        When does it expire? <span className="req">(optional, if you know it)</span>
+                      </label>
+                      <input
+                        id="mot-gas-expiry"
+                        type="date"
+                        value={gasExpiry}
+                        onChange={(e) => setGasExpiry(e.target.value)}
+                      />
+                    </div>
+                  )}
+                </div>
+                <div className="mot__question">
+                  <p className="mot__group-label" id="mot-eicr-q">
+                    Does the property have a valid EICR (electrical safety report)?
+                  </p>
+                  <div className="mot__options mot__options--2" role="radiogroup" aria-labelledby="mot-eicr-q">
+                    {eicrOptions.map((o) => (
+                      <label className="mot__option" key={o}>
+                        <input
+                          type="radio"
+                          name="mot_eicr"
+                          checked={eicr === o}
+                          onChange={() => {
+                            setEicr(o);
+                            if (o !== "Yes") setEicrExpiry("");
+                          }}
+                        />
+                        <span className="mot__option-label">{o}</span>
+                      </label>
+                    ))}
+                  </div>
+                  {eicr === "Yes" && (
+                    <div className="field mot__rooms">
+                      <label htmlFor="mot-eicr-expiry">
+                        When does it expire? <span className="req">(optional, if you know it)</span>
+                      </label>
+                      <input
+                        id="mot-eicr-expiry"
+                        type="date"
+                        value={eicrExpiry}
+                        onChange={(e) => setEicrExpiry(e.target.value)}
+                      />
+                    </div>
+                  )}
+                </div>
+              </fieldset>
+
+              <fieldset className="mot__step">
+                <legend>
+                  <span>Step 6</span> Regular checks
                 </legend>
                 <label className="mot__option">
                   <input type="checkbox" checked={regular} onChange={() => setRegular((r) => !r)} />
@@ -466,7 +561,7 @@ export default function PropertyMot() {
 
               <fieldset className="mot__step">
                 <legend>
-                  <span>Step 6</span> Your details
+                  <span>Step 7</span> Your details
                 </legend>
                 <div className="field">
                   <label htmlFor="mot-client">I am a</label>

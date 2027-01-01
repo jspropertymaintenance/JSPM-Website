@@ -2027,3 +2027,13 @@ body {
   padding-top: 1rem;
   border-top: 1px solid var(--ink-line);
 }
+.mot__question {
+  display: grid;
+  gap: 0.75rem;
+}
+.mot__question + .mot__question {
+  margin-top: 0.75rem;
+}
+.mot__question .mot__group-label {
+  margin: 0;
+}
